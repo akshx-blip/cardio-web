@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — Calm Botanical Green & Cream Light Theme (Zero Pure White) */
+  --color-forest: #1E352B;
+  --color-forest-deep: #162820;
+  --color-forest-soft: #264135;
+  --color-cream: #F5F3EC;
+  --color-linen: #EAEBE1;
+  --color-alabaster: #FAF9F4;
+  --color-ivory: #F2EFE6;
+  --color-celadon: #E0E7DE;
+  --color-celadon-strong: #D2DDD0;
+  --color-moss: #D2D5C9;
+  --color-moss-deep: #B9BFB0;
+  --color-eucalyptus: #2D5A46;
+  --color-eucalyptus-hover: #214435;
+  --color-sage: #4F7D66;
+  --color-gold: #A6905D;
+  --color-gold-soft: #E8E1CF;
+  --color-gold-deep: #857042;
+  --color-pine: #1B2620;
+  --color-slate-green: #526058;
+  --color-emergency: #8A3F32;
+  --color-emergency-soft: #EFE3DF;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Soft botanical shadows */
+  --shadow-soft: 0 12px 34px -12px rgba(27, 38, 32, 0.08), 0 4px 12px -4px rgba(27, 38, 32, 0.05);
+  --shadow-card: 0 8px 24px -10px rgba(27, 38, 32, 0.06), 0 2px 6px -2px rgba(27, 38, 32, 0.04);
+  --shadow-elevated: 0 24px 60px -20px rgba(27, 38, 32, 0.16), 0 8px 20px -8px rgba(27, 38, 32, 0.08);
+  --shadow-nav: 0 10px 30px -12px rgba(22, 40, 32, 0.28);
+
+  /* Radii */
+  --radius-card: 1.25rem;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-pine);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-pine);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, select, input, textarea {
+    outline-color: var(--color-eucalyptus);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-eucalyptus);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom scrollbar in calm botanical tones */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-linen);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-moss-deep);
+  border-radius: 9999px;
+  border: 2px solid var(--color-linen);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-green);
+}
+
+/* Utility for hiding scrollbar on horizontal carousels while keeping swipe */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Scroll margin for sticky header anchors */
+section[id],
+div[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Subtle paper grain backdrop texture (pure CSS, no white) */
+.botanical-grid {
+  background-image:
+    linear-gradient(to right, rgba(45, 90, 70, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 90, 70, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Cream glass surfaces */
+.nav-glass {
+  background-color: rgba(30, 53, 43, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(245, 243, 236, 0.14);
+}
+
+.cream-glass {
+  background-color: rgba(250, 249, 244, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(210, 213, 201, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
